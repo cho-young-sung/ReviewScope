@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102923">
+  <title>ReviewScope · Steam 리뷰 분석</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="ReviewScope 홈"><span class="brand-mark">r.</span><span>review<span class="brand-light">scope</span></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav-item active" href="#workspace"><span class="nav-symbol">▦</span> 리뷰 분석</a>
+    <div class="sidebar-bottom"><span class="local-light"></span> LOCAL WORKSPACE<p>내 PC의 BERT로 분석합니다</p></div>
+  </aside>
+
+  <div class="shell" id="workspace">
+    <header class="topbar"><div class="breadcrumb">워크스페이스 <span>/</span> <strong>리뷰 분석</strong></div><div class="model-status" id="model-status"><span></span>BERT 확인 중</div></header>
+    <main>
+      <div class="page-heading"><div><div class="eyebrow">STEAM REVIEW ANALYTICS</div><h1>플레이어 피드백</h1></div><span class="model-name" id="model-name">한국어 BERT · 5개 항목</span></div>
+
+      <section class="input-panel" aria-label="분석할 리뷰 선택">
+        <div class="input-tabs" role="tablist" aria-label="입력 방식">
+          <button class="tab active" role="tab" aria-selected="true" id="tab-steam" data-mode="steam" aria-controls="panel-steam">Steam에서 가져오기</button>
+          <button class="tab" role="tab" aria-selected="false" id="tab-text" data-mode="text" aria-controls="panel-text">리뷰 직접 입력</button>
+        </div>
+        <form id="analysis-form">
+          <div id="panel-steam" class="input-fields" role="tabpanel" aria-labelledby="tab-steam">
+            <div class="url-field game-search-field">
+              <label for="game-search">게임 검색</label>
+              <div class="game-search-box">
+                <input id="game-search" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="game-suggestions" autocomplete="off" maxlength="80" placeholder="게임 이름을 검색하세요. 예) 사이버펑크, Stardew Valley">
+                <div id="game-suggestions" class="game-suggestions" role="listbox" aria-label="게임 검색 결과" hidden></div>
+              </div>
+              <p id="game-search-status" class="game-search-status" role="status" aria-live="polite">게임 이름을 두 글자 이상 입력해 주세요.</p>
+              <div id="selected-game" class="selected-game" hidden>
+                <img id="selected-game-image" alt="">
+                <span id="selected-game-name"></span>
+                <span class="selection-label">선택됨</span>
+                <button type="button" id="clear-game">변경</button>
+              </div>
+            </div>
+            <label class="count-field">리뷰 수<input id="steam-count" type="number" min="1" max="1000" value="500"></label>
+          </div>
+          <div id="panel-text" class="input-fields" role="tabpanel" aria-labelledby="tab-text" hidden><label class="url-field">분석할 리뷰<textarea id="review-text" rows="3" maxlength="20000" placeholder="전투는 재밌는데 인구가 늘면 프레임이 떨어지고, 가끔 저장할 때 튕겨요."></textarea></label></div>
+          <div class="input-footer"><span id="source-hint">한국어 리뷰 · 최신 작성순 · Steam 구매 여부 전체</span><button type="submit" class="primary-button" id="analyze-button">리뷰 분석하기</button></div>
+        </form>
+        <div id="progress-area" class="progress-area" hidden aria-live="polite"><div class="progress-copy"><span id="progress-message">분석 준비 중</span><span id="progress-number">0%</span></div><div class="progress-track"><div id="progress-fill"></div></div></div>
+        <div class="error-message" id="error-message" role="alert" hidden></div>
+      </section>
+
+      <section id="results" hidden>
+        <div class="result-heading"><div class="game-heading"><span class="game-cover" id="game-cover">C</span><div><h2 id="game-title"></h2><p id="result-meta"></p></div></div><button class="secondary-button" id="export-button">CSV 다운로드</button></div>
+        <div class="stats-grid">
+          <article class="stat"><p>분석한 리뷰</p><div><strong id="stat-total">0</strong><span>개</span></div></article>
+          <article class="stat"><p>항목이 분류된 리뷰</p><div><strong id="stat-mentioned">0</strong><span>개</span></div></article>
+          <article class="stat"><p>분석한 구절</p><div><strong id="stat-passages">0</strong><span>개</span></div></article>
+          <article class="stat emphasis"><p>부정 언급이 가장 많은 항목</p><div><strong id="stat-top-negative" class="stat-word">—</strong><span id="stat-top-negative-count"></span></div></article>
+        </div>
+        <section class="distribution panel">
+          <div class="section-heading"><div><h2>항목별 반응</h2><p>각 항목을 언급한 리뷰를 기준으로 계산합니다.</p></div><div class="legend"><span><i class="positive"></i>긍정</span><span><i class="negative"></i>부정</span><span><i class="mixed"></i>혼합</span></div></div>
+          <div class="chart-column-labels"><span>평가 항목</span><span>리뷰 비율</span><span>언급 수</span></div>
+          <div id="category-chart"></div>
+          <div class="chart-note">한 리뷰가 여러 항목에 포함될 수 있습니다. 같은 항목에 긍정·부정이 모두 있으면 혼합으로 집계합니다. 그래픽·음악·더빙은 스토리·연출에 포함하며 가격·과금은 분석 항목에서 제외했습니다.</div>
+        </section>
+        <section class="reviews-section">
+          <div class="section-heading review-heading"><div><h2>리뷰 살펴보기 <span id="review-count" class="heading-count"></span></h2><p>BERT가 분류한 근거 구절과 원문을 확인하세요.</p></div><button class="reset-button" id="reset-filters">필터 초기화</button></div>
+          <div class="filters"><div class="aspect-filters" id="aspect-filters"></div><div class="review-tools"><label class="sr-only" for="sentiment-filter">감정 필터</label><select id="sentiment-filter"><option value="all">모든 감정</option><option value="positive">긍정</option><option value="negative">부정</option><option value="mixed">혼합</option><option value="not_mentioned">항목 미분류</option></select><label class="sr-only" for="review-search">리뷰 검색</label><input id="review-search" type="search" placeholder="리뷰 내용 검색"></div></div>
+          <div id="review-list"></div>
+          <button class="load-more" id="load-more" hidden>리뷰 더 보기</button>
+        </section>
+      </section>
+      <section id="empty-state" class="empty-state"><div class="empty-graphic"><span></span><span></span><span></span><span></span><span></span></div><h2>어떤 이야기가 가장 많이 나올까요?</h2><p>게임을 검색하거나 리뷰를 직접 입력해 보세요.</p></section>
+      <footer>ReviewScope <span>·</span> 모델의 자동 분류 결과입니다. 실제 피드백은 원문과 함께 확인하세요.</footer>
+    </main>
+  </div>
+</body>
+</html>
+

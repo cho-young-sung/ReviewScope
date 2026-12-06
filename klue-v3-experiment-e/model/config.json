@@ -1,0 +1,45 @@
+{
+  "architectures": [
+    "BertForSequenceClassification"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "classifier_dropout": null,
+  "dtype": "float32",
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "id2label": {
+    "0": "positive",
+    "1": "negative",
+    "2": "mixed",
+    "3": "not_mentioned"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "label2id": {
+    "mixed": 2,
+    "negative": 1,
+    "not_mentioned": 3,
+    "positive": 0
+  },
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 0,
+  "position_embedding_type": "absolute",
+  "problem_type": "single_label_classification",
+  "review_aspects": [
+    "\uc131\ub2a5\u00b7\ubc84\uadf8",
+    "\ud50c\ub808\uc774",
+    "\ucf58\ud150\uce20",
+    "\uc2a4\ud1a0\ub9ac\u00b7\uc5f0\ucd9c",
+    "\uc6b4\uc601"
+  ],
+  "review_schema_version": 3,
+  "transformers_version": "4.57.6",
+  "type_vocab_size": 2,
+  "use_cache": true,
+  "vocab_size": 32000
+}

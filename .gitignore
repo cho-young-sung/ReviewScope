@@ -1,0 +1,16 @@
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.log
+*.zip
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+/rerun/
+/checkpoints/
+/steam-review-bert/
+/dataset-experiments-v3/evaluation/

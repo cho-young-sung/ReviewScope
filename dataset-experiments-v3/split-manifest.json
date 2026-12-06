@@ -1,0 +1,173 @@
+{
+  "schema_version": 3,
+  "seed": 42,
+  "aspects": [
+    "성능·버그",
+    "플레이",
+    "콘텐츠",
+    "스토리·연출",
+    "운영"
+  ],
+  "labels": [
+    "positive",
+    "negative",
+    "mixed",
+    "not_mentioned"
+  ],
+  "cross_split_review_id_overlap": 0,
+  "cross_split_normalized_text_overlap": 0,
+  "splits": {
+    "train-e.csv": {
+      "reviews": 30366,
+      "pairs": 151830,
+      "by_game": {
+        "데드 바이 데이라이트": 2208,
+        "레프트 4 데드 2": 2233,
+        "몬스터 헌터: 월드": 2335,
+        "문명 6": 1948,
+        "발더스 게이트 3": 1803,
+        "배틀그라운드": 2268,
+        "세키로": 2104,
+        "스타듀 밸리": 2274,
+        "엘든 링": 2260,
+        "오버쿡드! 2": 2026,
+        "테라리아": 2249,
+        "토탈 워: 삼국": 2237,
+        "팰월드": 2162,
+        "할로우 나이트": 2259
+      },
+      "label_counts": {
+        "positive": 14518,
+        "negative": 12099,
+        "mixed": 3490,
+        "not_mentioned": 121723
+      },
+      "by_aspect": {
+        "성능·버그": {
+          "not_mentioned": 28760,
+          "negative": 1357,
+          "positive": 192,
+          "mixed": 57
+        },
+        "플레이": {
+          "not_mentioned": 14618,
+          "positive": 7084,
+          "mixed": 2587,
+          "negative": 6077
+        },
+        "콘텐츠": {
+          "not_mentioned": 24975,
+          "positive": 3323,
+          "negative": 1667,
+          "mixed": 401
+        },
+        "스토리·연출": {
+          "not_mentioned": 25645,
+          "mixed": 377,
+          "positive": 3380,
+          "negative": 964
+        },
+        "운영": {
+          "not_mentioned": 27725,
+          "negative": 2034,
+          "positive": 539,
+          "mixed": 68
+        }
+      }
+    },
+    "valid.csv": {
+      "reviews": 6618,
+      "pairs": 33090,
+      "by_game": {
+        "몬스터 헌터 라이즈": 2248,
+        "슬레이 더 스파이어": 2123,
+        "위쳐 3": 2247
+      },
+      "label_counts": {
+        "positive": 3922,
+        "negative": 2312,
+        "mixed": 891,
+        "not_mentioned": 25965
+      },
+      "by_aspect": {
+        "성능·버그": {
+          "not_mentioned": 6193,
+          "negative": 303,
+          "positive": 93,
+          "mixed": 29
+        },
+        "플레이": {
+          "not_mentioned": 3479,
+          "negative": 1049,
+          "mixed": 502,
+          "positive": 1588
+        },
+        "콘텐츠": {
+          "not_mentioned": 5207,
+          "negative": 368,
+          "positive": 939,
+          "mixed": 104
+        },
+        "스토리·연출": {
+          "not_mentioned": 4908,
+          "positive": 1083,
+          "mixed": 236,
+          "negative": 391
+        },
+        "운영": {
+          "not_mentioned": 6178,
+          "positive": 219,
+          "negative": 201,
+          "mixed": 20
+        }
+      }
+    },
+    "test.csv": {
+      "reviews": 6854,
+      "pairs": 34270,
+      "by_game": {
+        "에이펙스 레전드": 2240,
+        "잇 테이크 투": 2277,
+        "호그와트 레거시": 2337
+      },
+      "label_counts": {
+        "positive": 3318,
+        "negative": 3994,
+        "mixed": 699,
+        "not_mentioned": 26259
+      },
+      "by_aspect": {
+        "성능·버그": {
+          "not_mentioned": 6060,
+          "negative": 723,
+          "positive": 45,
+          "mixed": 26
+        },
+        "플레이": {
+          "not_mentioned": 4398,
+          "mixed": 288,
+          "negative": 1073,
+          "positive": 1095
+        },
+        "콘텐츠": {
+          "not_mentioned": 5712,
+          "negative": 532,
+          "mixed": 62,
+          "positive": 548
+        },
+        "스토리·연출": {
+          "positive": 1581,
+          "not_mentioned": 4424,
+          "mixed": 304,
+          "negative": 545
+        },
+        "운영": {
+          "not_mentioned": 5665,
+          "negative": 1121,
+          "positive": 49,
+          "mixed": 19
+        }
+      }
+    }
+  }
+}

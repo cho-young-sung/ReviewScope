@@ -1,0 +1,272 @@
+{
+  "positive": {
+    "precision": 0.6608878381928027,
+    "recall": 0.758288125376733,
+    "f1-score": 0.7062456140350877,
+    "support": 3318.0
+  },
+  "negative": {
+    "precision": 0.7554016620498615,
+    "recall": 0.6827741612418627,
+    "f1-score": 0.7172540768016833,
+    "support": 3994.0
+  },
+  "mixed": {
+    "precision": 0.45365853658536587,
+    "recall": 0.5321888412017167,
+    "f1-score": 0.4897959183673469,
+    "support": 699.0
+  },
+  "not_mentioned": {
+    "precision": 0.9421503476356932,
+    "recall": 0.934041661906394,
+    "f1-score": 0.9380784823682399,
+    "support": 26259.0
+  },
+  "accuracy": 0.8795447913627079,
+  "macro avg": {
+    "precision": 0.7030245961159307,
+    "recall": 0.7268231974316766,
+    "f1-score": 0.7128435228930895,
+    "support": 34270.0
+  },
+  "weighted avg": {
+    "precision": 0.883190352523773,
+    "recall": 0.8795447913627079,
+    "f1-score": 0.8807530185456881,
+    "support": 34270.0
+  },
+  "confusion_matrix_label_order": [
+    "positive",
+    "negative",
+    "mixed",
+    "not_mentioned"
+  ],
+  "confusion_matrix": [
+    [
+      2516,
+      71,
+      176,
+      555
+    ],
+    [
+      169,
+      2727,
+      185,
+      913
+    ],
+    [
+      181,
+      108,
+      372,
+      38
+    ],
+    [
+      941,
+      704,
+      87,
+      24527
+    ]
+  ],
+  "model_path": "klue-v3-experiment-e\\model",
+  "unfinetuned_random_classification_head": false,
+  "test_file": "dataset-experiments-v3\\test.csv",
+  "reviews": 6854,
+  "by_aspect": {
+    "성능·버그": {
+      "positive": {
+        "precision": 0.5686274509803921,
+        "recall": 0.6444444444444445,
+        "f1-score": 0.6041666666666666,
+        "support": 45.0
+      },
+      "negative": {
+        "precision": 0.8825301204819277,
+        "recall": 0.8105117565698479,
+        "f1-score": 0.8449891852919971,
+        "support": 723.0
+      },
+      "mixed": {
+        "precision": 0.45161290322580644,
+        "recall": 0.5384615384615384,
+        "f1-score": 0.49122807017543857,
+        "support": 26.0
+      },
+      "not_mentioned": {
+        "precision": 0.980844793713163,
+        "recall": 0.9886138613861386,
+        "f1-score": 0.9847140039447732,
+        "support": 6060.0
+      },
+      "accuracy": 0.965859352203093,
+      "macro avg": {
+        "precision": 0.7209038171003224,
+        "recall": 0.7455079002154923,
+        "f1-score": 0.7312744815197189,
+        "support": 6854.0
+      },
+      "weighted avg": {
+        "precision": 0.9657599792512679,
+        "recall": 0.965859352203093,
+        "f1-score": 0.9656045338044937,
+        "support": 6854.0
+      }
+    },
+    "플레이": {
+      "positive": {
+        "precision": 0.5063145809414467,
+        "recall": 0.8054794520547945,
+        "f1-score": 0.6217835741980966,
+        "support": 1095.0
+      },
+      "negative": {
+        "precision": 0.6157243816254417,
+        "recall": 0.6495806150978565,
+        "f1-score": 0.6321995464852608,
+        "support": 1073.0
+      },
+      "mixed": {
+        "precision": 0.39029535864978904,
+        "recall": 0.6423611111111112,
+        "f1-score": 0.48556430446194226,
+        "support": 288.0
+      },
+      "not_mentioned": {
+        "precision": 0.9152880775812893,
+        "recall": 0.729649840836744,
+        "f1-score": 0.8119939271255061,
+        "support": 4398.0
+      },
+      "accuracy": 0.725561715786402,
+      "macro avg": {
+        "precision": 0.6069055996994916,
+        "recall": 0.7067677547751265,
+        "f1-score": 0.6378853380677014,
+        "support": 6854.0
+      },
+      "weighted avg": {
+        "precision": 0.7809933989070079,
+        "recall": 0.725561715786402,
+        "f1-score": 0.739742477138695,
+        "support": 6854.0
+      }
+    },
+    "콘텐츠": {
+      "positive": {
+        "precision": 0.712890625,
+        "recall": 0.666058394160584,
+        "f1-score": 0.6886792452830188,
+        "support": 548.0
+      },
+      "negative": {
+        "precision": 0.6939203354297694,
+        "recall": 0.6221804511278195,
+        "f1-score": 0.6560951437066402,
+        "support": 532.0
+      },
+      "mixed": {
+        "precision": 0.3188405797101449,
+        "recall": 0.3548387096774194,
+        "f1-score": 0.33587786259541985,
+        "support": 62.0
+      },
+      "not_mentioned": {
+        "precision": 0.9468599033816425,
+        "recall": 0.9607843137254902,
+        "f1-score": 0.9537712895377128,
+        "support": 5712.0
+      },
+      "accuracy": 0.9054566676393347,
+      "macro avg": {
+        "precision": 0.6681278608803891,
+        "recall": 0.6509654671728283,
+        "f1-score": 0.658605885280698,
+        "support": 6854.0
+      },
+      "weighted avg": {
+        "precision": 0.902839446309689,
+        "recall": 0.9054566676393347,
+        "f1-score": 0.9038816568700552,
+        "support": 6854.0
+      }
+    },
+    "스토리·연출": {
+      "positive": {
+        "precision": 0.8406896551724138,
+        "recall": 0.7710309930423782,
+        "f1-score": 0.8043549983503794,
+        "support": 1581.0
+      },
+      "negative": {
+        "precision": 0.6596306068601583,
+        "recall": 0.45871559633027525,
+        "f1-score": 0.5411255411255411,
+        "support": 545.0
+      },
+      "mixed": {
+        "precision": 0.6355555555555555,
+        "recall": 0.47039473684210525,
+        "f1-score": 0.5406427221172023,
+        "support": 304.0
+      },
+      "not_mentioned": {
+        "precision": 0.890625,
+        "recall": 0.9663200723327305,
+        "f1-score": 0.9269297484822203,
+        "support": 4424.0
+      },
+      "accuracy": 0.8589145024803034,
+      "macro avg": {
+        "precision": 0.7566252043970318,
+        "recall": 0.6666153496368723,
+        "f1-score": 0.7032632525188358,
+        "support": 6854.0
+      },
+      "weighted avg": {
+        "precision": 0.8494255784148325,
+        "recall": 0.8589145024803034,
+        "f1-score": 0.8508449470549083,
+        "support": 6854.0
+      }
+    },
+    "운영": {
+      "positive": {
+        "precision": 0.40384615384615385,
+        "recall": 0.42857142857142855,
+        "f1-score": 0.4158415841584158,
+        "support": 49.0
+      },
+      "negative": {
+        "precision": 0.9008350730688935,
+        "recall": 0.7698483496877788,
+        "f1-score": 0.8302068302068302,
+        "support": 1121.0
+      },
+      "mixed": {
+        "precision": 0.38095238095238093,
+        "recall": 0.42105263157894735,
+        "f1-score": 0.4,
+        "support": 19.0
+      },
+      "not_mentioned": {
+        "precision": 0.9555212089987979,
+        "recall": 0.982171226831421,
+        "f1-score": 0.9686629526462396,
+        "support": 5665.0
+      },
+      "accuracy": 0.9419317187044062,
+      "macro avg": {
+        "precision": 0.6602887042165566,
+        "recall": 0.650410909167394,
+        "f1-score": 0.6536778417528715,
+        "support": 6854.0
+      },
+      "weighted avg": {
+        "precision": 0.9410403155332618,
+        "recall": 0.9419317187044062,
+        "f1-score": 0.940489308582808,
+        "support": 6854.0
+      }
+    }
+  }
+}
