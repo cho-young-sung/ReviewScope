@@ -2,15 +2,20 @@
 
 한국어 Steam 리뷰를 다섯 항목별로 분석하는 KLUE-BERT 기반 서비스입니다. 게임 개발자는 항목별 칭찬과 불만을 살펴보고 근거 구절과 원문을 확인할 수 있습니다.
 
-## 시작하기
+## GitHub에서 자료 받기
 
-PowerShell에서 저장소를 받은 뒤 저장소 루트에서 아래 절차를 진행합니다. 저장된 예측 검산에는 Python 3.12만 필요합니다. 모델 재평가와 서비스 실행에는 Git LFS로 관리하는 가중치가 필요합니다.
+비공개 저장소입니다. 초대를 수락한 GitHub 계정으로 로그인하세요. Windows에서 Git, Git LFS, Python 3.12를 준비하고 PowerShell에서 아래 명령을 순서대로 실행하세요.
 
 ```powershell
+git clone https://github.com/cho-young-sung/ReviewScope.git
+cd ReviewScope
 git lfs install --local
 git lfs pull
 git lfs fsck
+py -3.12 -X utf8 verify_results.py
 ```
+
+마지막 명령은 추가 패키지 설치 없이 저장된 예측으로 성능을 검산합니다. 검산만 하려면 GitHub의 **Code → Download ZIP**으로 받은 파일을 풀고 `verify_results.py`가 있는 폴더에서 마지막 명령만 실행해도 됩니다. 모델 재평가와 서비스 실행에는 위의 Git LFS 복제 절차를 사용하고 2절에서 실행 환경을 구성하세요.
 
 모델 가중치 파일은 `klue-v3-experiment-e/model/model.safetensors`입니다. 크기는 442,505,216바이트입니다.
 
