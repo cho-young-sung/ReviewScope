@@ -4,7 +4,7 @@
 
 ## GitHub에서 자료 받기
 
-비공개 저장소입니다. 초대를 수락한 GitHub 계정으로 로그인하세요. Windows에서 Git, Git LFS, Python 3.12를 준비하고 PowerShell에서 아래 명령을 순서대로 실행하세요.
+누구나 로그인 없이 자료를 내려받을 수 있습니다. Windows에서 Git, Git LFS, Python 3.12를 준비하고 PowerShell에서 아래 명령을 순서대로 실행하세요.
 
 ```powershell
 git clone https://github.com/cho-young-sung/ReviewScope.git
